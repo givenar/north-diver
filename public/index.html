@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NorthAdmin · AI 管理后台</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div id="loginScreen" class="login-screen" style="display:none">
+    <div class="login-card">
+      <div class="brand-mark">NA</div>
+      <h1>NorthAdmin</h1>
+      <p class="login-sub">NorthAIGC 独立管理后台</p>
+      <form id="loginForm">
+        <label>管理员账号<input id="loginUser" autocomplete="username" placeholder="admin" required></label>
+        <label>密码<input id="loginPass" type="password" autocomplete="current-password" required></label>
+        <div id="newPassWrap" style="display:none">
+          <label>设置新密码<input id="newPass" type="password" placeholder="至少 8 位" autocomplete="new-password"></label>
+          <p class="tip">首次登录需要修改默认密码</p>
+        </div>
+        <div id="loginError" class="form-error"></div>
+        <button class="btn primary wide" type="submit">登录</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="appShell" class="app-shell" style="display:none">
+    <aside class="sidebar">
+      <div class="side-brand"><span class="brand-mark small">NA</span><span>NorthAdmin<small>管理后台</small></span></div>
+      <nav id="nav"></nav>
+      <div class="side-foot">与 NorthAIGC 共享数据<br>v1.0.0</div>
+    </aside>
+    <div class="main">
+      <header class="topbar">
+        <div><h2 id="pageTitle">概览</h2><span id="pageDesc" class="page-desc"></span></div>
+        <div class="top-actions">
+          <span id="adminLabel" class="admin-label"></span>
+          <button class="btn ghost" id="changePwdBtn">修改密码</button>
+          <button class="btn ghost" id="logoutBtn">退出</button>
+        </div>
+      </header>
+      <main id="content" class="content"></main>
+    </div>
+  </div>
+
+  <div id="modal" class="modal-mask" style="display:none">
+    <div class="modal">
+      <div class="modal-head"><h3 id="modalTitle"></h3><button class="icon-btn" id="modalClose">×</button></div>
+      <div id="modalBody" class="modal-body"></div>
+      <div id="modalFoot" class="modal-foot"></div>
+    </div>
+  </div>
+  <div id="toast" class="toast"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
